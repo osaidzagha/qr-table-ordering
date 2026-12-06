@@ -35,19 +35,29 @@ export type TableRowData = { id: string; label: string; token: string; is_active
 export type Branding = { slug: string; name: string; logoUrl: string | null; brandColor: string };
 
 function RenameForm({ table }: { table: TableRowData }) {
-  const [state, action] = useActionState<TableFormState, FormData>(renameTable, undefined);
+  const [state, action, pending] = useActionState<TableFormState, FormData>(renameTable, undefined);
+  const [value, setValue] = useState(table.label);
+  const dirty = value.trim() !== table.label && value.trim() !== "";
   return (
-    <form action={action} className="flex min-w-0 items-center gap-2">
+    <form action={action} className="flex min-w-0 flex-col gap-1">
       <input type="hidden" name="id" value={table.id} />
-      <input
-        name="label"
-        required
-        maxLength={20}
-        defaultValue={table.label}
-        aria-label={t.label}
-        className="h-11 w-full min-w-0 rounded-lg border border-zinc-300 bg-transparent px-3 text-lg font-semibold outline-none focus:border-emerald-600 dark:border-zinc-700 dark:focus:border-emerald-500"
-      />
-      <button type="submit" className={smallButton}>{t.save}</button>
+      <span className="text-xs text-zinc-500">{t.label}</span>
+      <div className="flex min-w-0 items-center gap-2">
+        <input
+          name="label"
+          required
+          maxLength={20}
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          aria-label={t.label}
+          className="h-10 w-full min-w-0 rounded-lg border border-transparent bg-transparent px-2 -ml-2 text-xl font-semibold outline-none hover:border-zinc-300 focus:border-emerald-600 dark:hover:border-zinc-700 dark:focus:border-emerald-500"
+        />
+        {dirty && (
+          <button type="submit" disabled={pending} className="h-10 shrink-0 rounded-lg bg-emerald-700 px-3 text-sm font-medium text-white dark:bg-emerald-500 dark:text-emerald-950">
+            {t.save}
+          </button>
+        )}
+      </div>
       {state?.error && <span role="alert" className="text-sm text-red-600">{state.error}</span>}
     </form>
   );
@@ -79,21 +89,24 @@ export function TableList({ tables, branding }: { tables: TableRowData[]; brandi
         <p role="alert" className="rounded-lg bg-amber-100 p-3 text-sm text-amber-900">{t.localWarning}</p>
       )}
       {tables.length > 0 && (
-        <button
-          type="button"
-          disabled={busy || !origin}
-          className="h-11 self-start rounded-lg bg-emerald-700 hover:bg-emerald-800 px-5 font-medium text-white disabled:opacity-60 dark:bg-emerald-500 dark:text-emerald-950 dark:hover:bg-emerald-400"
-          onClick={async () => {
-            setBusy(true);
-            try {
-              await downloadPdf(tables.filter((x) => x.is_active).map(card), `${branding.slug}-qr-cards.pdf`);
-            } finally {
-              setBusy(false);
-            }
-          }}
-        >
-          {busy ? t.preparing : t.downloadAll}
-        </button>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-lg font-semibold">{t.countLabel(tables.length)}</h2>
+          <button
+            type="button"
+            disabled={busy || !origin}
+            className="h-11 rounded-full bg-emerald-700 px-5 text-sm font-medium text-white hover:bg-emerald-800 disabled:opacity-60 dark:bg-emerald-500 dark:text-emerald-950 dark:hover:bg-emerald-400"
+            onClick={async () => {
+              setBusy(true);
+              try {
+                await downloadPdf(tables.filter((x) => x.is_active).map(card), `${branding.slug}-qr-cards.pdf`);
+              } finally {
+                setBusy(false);
+              }
+            }}
+          >
+            {busy ? t.preparing : t.downloadAll}
+          </button>
+        </div>
       )}
       {tables.length === 0 ? (
         <p className="rounded-2xl border border-dashed border-zinc-300 p-8 text-center text-zinc-600 dark:border-zinc-700 dark:text-zinc-400">
@@ -106,7 +119,7 @@ export function TableList({ tables, branding }: { tables: TableRowData[]; brandi
               key={table.id}
               className={`flex flex-col gap-4 rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 `}
             >
-              <div className="flex items-start gap-4">
+              <div className="flex items-center gap-4">
                 <QrThumb url={origin ? `${origin}/r/${branding.slug}/${table.token}` : ""} />
                 <div className="min-w-0 flex-1">
                   <RenameForm table={table} />
@@ -124,7 +137,7 @@ export function TableList({ tables, branding }: { tables: TableRowData[]; brandi
               </div>
               <details className="group">
                 <summary className="cursor-pointer list-none text-sm text-zinc-600 select-none dark:text-zinc-400">
-                  <span className="underline">{t.more}</span>
+                  <span className="underline-offset-2 hover:underline">{t.more}</span>
                 </summary>
                 <div className="mt-3 flex flex-wrap gap-2">
                   <form action={regenerateToken}>

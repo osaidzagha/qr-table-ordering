@@ -106,9 +106,10 @@ export const strings = {
   },
   tables: {
     title: "Tables and QR cards",
+    countLabel: (n: number) => (n === 1 ? "1 table" : `${n} tables`),
     hint: "Each table has its own QR code. Print the cards and place one on every table.",
     addTitle: "Add tables",
-    addHint: "Enter how many to add. They are numbered after your existing tables.",
+    addHint: "New tables are numbered after your existing ones.",
     count: "How many tables",
     add: "Add tables",
     adding: "Adding...",
@@ -124,7 +125,7 @@ export const strings = {
       `Create a new QR code for table ${label}? The old printed card will stop working.`,
     delete: "Delete",
     confirmDelete: (label: string) => `Delete table ${label}? Its QR code stops working.`,
-    label: "Table label",
+    label: "Table",
     errors: {
       count: "Enter a number from 1 to 100.",
       label: "Enter a label (up to 20 characters).",

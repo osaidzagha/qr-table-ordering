@@ -13,7 +13,7 @@ export default function TablesPage() {
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 p-4 py-6">
       <div>
-        <h1 className="text-xl font-semibold">{t.title}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">{t.title}</h1>
         <p className="text-sm text-zinc-600 dark:text-zinc-400">{t.hint}</p>
       </div>
       <AddTablesForm />
