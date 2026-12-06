@@ -9,7 +9,7 @@ const field =
 export function PasswordForm() {
   const [state, action, pending] = useActionState<PasswordState, FormData>(changePassword, undefined);
   return (
-    <form action={action} key={state?.success ?? "form"} className="flex flex-col gap-4 rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/60">
+    <form action={action} key={state?.success ?? "form"} className="flex flex-col gap-4">
       <label className="flex flex-col gap-1.5 text-sm font-medium">
         New password
         <input name="password" type="password" required minLength={10} autoComplete="new-password" className={field} />

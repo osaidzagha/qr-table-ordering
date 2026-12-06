@@ -212,7 +212,7 @@ export function MenuView({
                             type="button"
                             onClick={() => quickAdd(item)}
                             aria-label={item.groups.length ? t.customise(item.name) : t.addItem(item.name)}
-                            className={`flex h-11 w-11 items-center justify-center rounded-full border border-[var(--brand)] ${inCart > 0 ? "bg-[var(--brand)] text-[var(--on-brand)]" : "bg-white text-[var(--brand)] dark:bg-zinc-950"} text-2xl leading-none shadow-sm active:bg-[var(--brand)] active:text-[var(--on-brand)] ${
+                            className={`flex h-11 w-11 items-center justify-center rounded-full border border-[var(--brand)] ${inCart > 0 ? "bg-[var(--brand)] text-[var(--on-brand)]" : "bg-white text-[var(--brand)] dark:border-zinc-500 dark:bg-zinc-900 dark:text-zinc-100"} text-2xl leading-none shadow-sm active:bg-[var(--brand)] active:text-[var(--on-brand)] ${
                               item.imageUrl ? "absolute -right-2 -bottom-2" : ""
                             }`}
                           >

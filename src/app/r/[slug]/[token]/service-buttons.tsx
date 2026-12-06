@@ -49,7 +49,7 @@ export function ServiceButtons({ slug, token }: { slug: string; token: string })
         disabled={busy || on}
         onClick={() => void press(type)}
         className={`h-11 flex-1 rounded-full border px-4 text-sm font-medium ${
-          on ? "border-emerald-600 bg-emerald-50 text-emerald-900" : "border-zinc-300 text-zinc-800 dark:border-zinc-700 dark:text-zinc-200"
+          on ? "border-emerald-600 bg-emerald-50 text-emerald-900 dark:border-emerald-500 dark:bg-emerald-950 dark:text-emerald-100" : "border-zinc-300 text-zinc-800 dark:border-zinc-700 dark:text-zinc-200"
         }`}
       >
         {on ? done : label}
