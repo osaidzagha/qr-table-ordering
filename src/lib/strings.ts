@@ -371,7 +371,11 @@ export const strings = {
     status: {
       offline: "No connection. Your order is safe; this page will update when you are back online.",
       title: (n: number) => `Order #${n}`,
-      steps: { awaiting_payment: "Waiting for payment", new: "Paid and received", preparing: "Preparing", ready: "Ready", served: "Served" },
+      steps: { awaiting_payment: "Waiting for payment", new: "Order received", preparing: "Preparing", ready: "Ready", served: "Served" },
+      paidReceived: "Paid and received",
+      thanks: "Thank you. Your order is in.",
+      thanksServed: "Enjoy your meal.",
+      orderNumber: "Order number",
       payAtCounter: "Pay at the counter and show this number. If it is not paid within 15 minutes, the order is cancelled.",
       cancelled: "This order was cancelled. Please ask a member of staff.",
       orderMore: "Order more",

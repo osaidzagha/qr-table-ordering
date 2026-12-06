@@ -236,10 +236,12 @@ export function OrdersBoard({
     const ACCENT = { awaiting_payment: "border-l-zinc-400", new: "border-l-amber-400", preparing: "border-l-sky-400", ready: "border-l-emerald-500" } as const;
     return (
       <li className={`flex flex-col gap-3 rounded-2xl border border-l-4 border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 ${ACCENT[status]}`}>
-        <div className="flex items-baseline justify-between gap-2">
-          <span className="text-2xl font-bold tabular-nums">#{o.order_number}</span>
-          <span className="font-medium">{tableName(tableLabel(o.tables))}</span>
-          <span className={`text-sm ${late}`}>{unpaid ? t.cancelsIn(UNPAID_MINUTES - mins) : t.waiting(mins)}</span>
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <div className="text-2xl leading-none font-bold tabular-nums">#{o.order_number}</div>
+            <div className="mt-1 truncate text-base font-semibold">{tableName(tableLabel(o.tables))}</div>
+          </div>
+          <span className={`shrink-0 text-sm font-medium whitespace-nowrap ${late}`}>{unpaid ? t.cancelsIn(UNPAID_MINUTES - mins) : t.waiting(mins)}</span>
         </div>
         <ul className="flex flex-col gap-2">
           {o.order_items.map((it) => (
@@ -264,18 +266,18 @@ export function OrdersBoard({
             <strong>{t.note}:</strong> {o.customer_note}
           </p>
         )}
-        <div className="flex gap-2">
+        <div className="flex flex-col gap-1">
           <button
             type="button"
             onClick={() => void move(o, NEXT[status])}
-            className="h-14 flex-1 rounded-xl text-base bg-emerald-700 hover:bg-emerald-800 px-3 font-medium text-white dark:bg-emerald-500 dark:text-emerald-950 dark:hover:bg-emerald-400"
+            className="h-14 w-full rounded-xl bg-emerald-700 px-3 text-base font-semibold text-white hover:bg-emerald-800 dark:bg-emerald-500 dark:text-emerald-950 dark:hover:bg-emerald-400"
           >
             {t.actions[status]}
           </button>
           <button
             type="button"
             onClick={() => window.confirm(t.confirmCancel(o.order_number)) && void move(o, "cancelled")}
-            className={smallButton}
+            className="h-9 self-center px-3 text-sm text-zinc-500 hover:text-red-600"
           >
             {t.cancel}
           </button>

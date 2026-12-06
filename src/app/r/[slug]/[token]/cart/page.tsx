@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { getCustomerContext } from "@/lib/customer/data";
+import { Loading } from "@/components/loading";
 import { strings } from "@/lib/strings";
 import { Notice } from "@/components/notice";
 import { CartView } from "./cart-view";
@@ -8,7 +9,7 @@ const t = strings.customer;
 
 export default function CartPage({ params }: PageProps<"/r/[slug]/[token]/cart">) {
   return (
-    <Suspense fallback={<p className="p-6 text-center">{strings.loading}</p>}>
+    <Suspense fallback={<Loading />}>
       <Cart params={params} />
     </Suspense>
   );

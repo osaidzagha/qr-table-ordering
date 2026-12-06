@@ -2,6 +2,7 @@ import { SITE_BRAND } from "@/lib/branding";
 import { Suspense } from "react";
 import { requireSession } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
+import { Loading } from "@/components/loading";
 import { strings } from "@/lib/strings";
 import { AddTablesForm } from "./add-form";
 import { TableList } from "./table-list";
@@ -16,7 +17,7 @@ export default function TablesPage() {
         <p className="text-sm text-zinc-600 dark:text-zinc-400">{t.hint}</p>
       </div>
       <AddTablesForm />
-      <Suspense fallback={<p>{strings.loading}</p>}>
+      <Suspense fallback={<Loading />}>
         <Tables />
       </Suspense>
     </main>

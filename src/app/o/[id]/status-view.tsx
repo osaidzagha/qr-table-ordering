@@ -60,9 +60,14 @@ export function StatusView({
 
   return (
     <main style={themeStyle(data.theme)} className="adapt mx-auto flex min-h-dvh w-full max-w-md flex-col items-center gap-6 p-6 text-center">
-      <div className="mt-6 flex flex-col gap-1">
-        <h1 className="text-6xl font-semibold tracking-tight">#{data.number}</h1>
+      <div className="mt-6 flex flex-col items-center gap-2">
+        {data.status !== "cancelled" && data.status !== "awaiting_payment" && (
+          <p className="text-lg text-zinc-600 dark:text-zinc-400">{data.status === "served" ? t.thanksServed : t.thanks}</p>
+        )}
+        <span className="text-xs tracking-wide text-zinc-500">{t.orderNumber}</span>
+        <h1 className="text-6xl leading-none font-semibold tracking-tight">#{data.number}</h1>
         <p className="text-zinc-600 dark:text-zinc-400">{tableName(data.table)}</p>
+        <span aria-hidden className="mt-2 h-px w-12 bg-[var(--gold)]" />
       </div>
 
       {offline && !finished && (
@@ -109,7 +114,7 @@ export function StatusView({
                     now ? "font-semibold" : done ? "text-zinc-600 dark:text-zinc-400" : "text-zinc-500"
                   }`}
                 >
-                  {t.steps[step]}
+                  {step === "new" && data.payFirst ? t.paidReceived : t.steps[step]}
                 </span>
               </li>
             );

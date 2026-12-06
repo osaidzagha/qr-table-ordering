@@ -3,6 +3,7 @@ import Link from "next/link";
 import { requireSession } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { ConfirmButton } from "@/components/confirm-button";
+import { Loading } from "@/components/loading";
 import { strings } from "@/lib/strings";
 import { deleteGroup } from "./actions";
 
@@ -24,7 +25,7 @@ export default function OptionsPage() {
           {t.add}
         </Link>
       </div>
-      <Suspense fallback={<p>{strings.loading}</p>}>
+      <Suspense fallback={<Loading />}>
         <GroupList />
       </Suspense>
     </main>

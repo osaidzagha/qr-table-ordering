@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { requireSession } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
+import { Loading } from "@/components/loading";
 import { strings } from "@/lib/strings";
 import { SettingsForm } from "./settings-form";
 
@@ -11,7 +12,7 @@ export default function SettingsPage() {
         <h1 className="text-2xl font-semibold tracking-tight">Settings</h1>
         <p className="text-sm text-zinc-600 dark:text-zinc-400">Your logo, how customers pay, your Google reviews and your business day.</p>
       </div>
-      <Suspense fallback={<p>{strings.loading}</p>}>
+      <Suspense fallback={<Loading />}>
         <Form />
       </Suspense>
     </main>

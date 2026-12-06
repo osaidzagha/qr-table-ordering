@@ -83,6 +83,9 @@ export function CartView({
 
   return (
     <div style={themeStyle(theme)} className="adapt mx-auto flex min-h-dvh w-full max-w-2xl flex-col gap-5 px-5 pt-8 pb-44">
+      <Link href={`/r/${slug}/${token}`} className="-mb-2 self-start text-sm text-zinc-600 dark:text-zinc-400">
+        ← {t.backToMenu}
+      </Link>
       <header>
         <h1 className="text-3xl font-semibold tracking-tight">{t.cartTitle}</h1>
         <p className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">{tableName(table)}</p>
@@ -135,12 +138,9 @@ export function CartView({
         </ul>
       )}
 
-      <Link href={`/r/${slug}/${token}`} className="text-sm underline">
-        {t.backToMenu}
-      </Link>
 
       {cart.length > 0 && (
-        <div className="fixed inset-x-0 bottom-0 border-t border-zinc-200 bg-white px-5 py-4 dark:border-zinc-800 dark:bg-zinc-950">
+        <div className="fixed inset-x-0 bottom-0 border-t border-zinc-200 bg-[var(--background)]/95 px-5 py-4 backdrop-blur dark:border-zinc-800">
           <div className="mx-auto flex max-w-2xl flex-col gap-2">
             <div className="flex items-baseline justify-between text-lg font-semibold">
               <span>{t.total}</span>

@@ -67,6 +67,8 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  /* Serif menus use old-style figures by default; prices and table numbers read better as lining figures. */
+  font-variant-numeric: lining-nums;
 }
 
 @keyframes sheet-in { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -84,7 +86,7 @@ body {
   .pulse-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
 }
 
-.tnum { font-variant-numeric: tabular-nums; }
+.tnum { font-variant-numeric: lining-nums tabular-nums; }
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 :focus-visible { outline: 2px solid var(--brand, #111); outline-offset: 2px; }

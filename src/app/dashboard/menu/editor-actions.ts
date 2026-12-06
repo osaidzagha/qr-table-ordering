@@ -50,6 +50,29 @@ export async function createCategory(name: string): Promise<Result<{ id: string 
   return { ok: true, id: data.id };
 }
 
+/** Creates several categories in one round trip (the quick start). */
+export async function createCategories(names: string[]): Promise<Result<{ created: { id: string; name: string }[] }>> {
+  const { restaurantId, supabase } = await ctx();
+  const clean = names.map((n) => n.trim()).filter((n) => n && n.length <= 80).slice(0, 20);
+  if (clean.length === 0) return fail("Enter a name up to 80 characters.");
+  const { data: last } = await supabase
+    .from("categories")
+    .select("sort_order")
+    .eq("restaurant_id", restaurantId)
+    .is("deleted_at", null)
+    .order("sort_order", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  const start = (last?.sort_order ?? -1) + 1;
+  const { data, error } = await supabase
+    .from("categories")
+    .insert(clean.map((name, i) => ({ restaurant_id: restaurantId, name, sort_order: start + i })))
+    .select("id, name, sort_order");
+  if (error || !data) return fail(GENERIC);
+  refresh();
+  return { ok: true, created: [...data].sort((a, b) => a.sort_order - b.sort_order).map(({ id, name }) => ({ id, name })) };
+}
+
 export async function renameCategory(id: string, name: string): Promise<Result> {
   const { restaurantId, supabase } = await ctx();
   name = name.trim();

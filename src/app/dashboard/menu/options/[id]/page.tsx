@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { requireSession } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { ConfirmButton } from "@/components/confirm-button";
+import { Loading } from "@/components/loading";
 import { strings } from "@/lib/strings";
 import { GroupForm } from "../group-form";
 import { AddChoiceForm } from "../add-choice-form";
@@ -18,7 +19,7 @@ const input =
 export default function EditGroupPage({ params }: PageProps<"/dashboard/menu/options/[id]">) {
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-8 p-4 py-6">
-      <Suspense fallback={<p>{strings.loading}</p>}>
+      <Suspense fallback={<Loading />}>
         <Editor params={params} />
       </Suspense>
     </main>

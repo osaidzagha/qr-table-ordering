@@ -1,13 +1,14 @@
 import { Suspense } from "react";
 import { requireSession } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
+import { Loading } from "@/components/loading";
 import { strings } from "@/lib/strings";
 import { ImportFlow } from "./import-flow";
 
 export default function ImportPage() {
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 p-4 py-6">
-      <Suspense fallback={<p>{strings.loading}</p>}>
+      <Suspense fallback={<Loading />}>
         <Flow />
       </Suspense>
     </main>

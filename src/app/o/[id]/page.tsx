@@ -1,11 +1,12 @@
 import { Suspense } from "react";
 import { getOrderStatus } from "./actions";
 import { StatusView } from "./status-view";
+import { Loading } from "@/components/loading";
 import { strings } from "@/lib/strings";
 
 export default function OrderPage({ params, searchParams }: PageProps<"/o/[id]">) {
   return (
-    <Suspense fallback={<p className="p-6 text-center">{strings.loading}</p>}>
+    <Suspense fallback={<Loading />}>
       <Order params={params} searchParams={searchParams} />
     </Suspense>
   );

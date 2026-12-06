@@ -170,6 +170,7 @@ export function MenuView({
               <ul className="divide-y divide-zinc-200 dark:divide-zinc-800">
                 {s.items.map((item) => {
                   const can = item.orderable && !restaurant.paused;
+                  const inCart = cart.filter((l) => l.itemId === item.id).reduce((n, l) => n + l.qty, 0);
                   return (
                     <li key={item.id} className="flex gap-4 py-5">
                       <button
@@ -211,11 +212,11 @@ export function MenuView({
                             type="button"
                             onClick={() => quickAdd(item)}
                             aria-label={item.groups.length ? t.customise(item.name) : t.addItem(item.name)}
-                            className={`flex h-11 w-11 items-center justify-center rounded-full border border-[var(--brand)] bg-white text-2xl leading-none text-[var(--brand)] shadow-sm active:bg-[var(--brand)] active:text-[var(--on-brand)] dark:bg-zinc-950 ${
+                            className={`flex h-11 w-11 items-center justify-center rounded-full border border-[var(--brand)] ${inCart > 0 ? "bg-[var(--brand)] text-[var(--on-brand)]" : "bg-white text-[var(--brand)] dark:bg-zinc-950"} text-2xl leading-none shadow-sm active:bg-[var(--brand)] active:text-[var(--on-brand)] ${
                               item.imageUrl ? "absolute -right-2 -bottom-2" : ""
                             }`}
                           >
-                            +
+                            {inCart > 0 ? <span className="tnum text-base font-semibold">{inCart}</span> : "+"}
                           </button>
                         )}
                       </div>

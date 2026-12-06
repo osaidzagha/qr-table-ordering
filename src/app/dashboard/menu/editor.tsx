@@ -7,6 +7,7 @@ import { formatAmount } from "@/lib/customer/format";
 import { strings } from "@/lib/strings";
 import {
   createCategory,
+  createCategories,
   createItem,
   removeCategory,
   removeItem,
@@ -89,7 +90,8 @@ export function MenuEditor({
   }
 
   async function quickStart() {
-    for (const name of ["Starters", "Mains", "Desserts", "Drinks"]) await addCategory(name);
+    const res = await run(() => createCategories(["Starters", "Mains", "Desserts", "Drinks"]));
+    if (res) setCats((c) => [...c, ...res.created.map((x) => ({ ...x, active: true }))]);
   }
 
   function moveCat(index: number, dir: -1 | 1) {

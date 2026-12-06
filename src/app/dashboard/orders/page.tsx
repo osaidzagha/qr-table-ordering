@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { requireSession } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
+import { Loading } from "@/components/loading";
 import { strings } from "@/lib/strings";
 import { OrdersBoard } from "./board";
 import { SetupChecklist } from "./setup-checklist";
@@ -8,7 +9,7 @@ import { BOARD_ORDER_SELECT, BOARD_REQUEST_SELECT, type BoardOrder, type BoardRe
 
 export default function OrdersPage() {
   return (
-    <Suspense fallback={<p className="p-4">{strings.loading}</p>}>
+    <Suspense fallback={<Loading />}>
       <Board />
     </Suspense>
   );

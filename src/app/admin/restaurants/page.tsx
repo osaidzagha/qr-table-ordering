@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { requireSession } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { Loading } from "@/components/loading";
 import { strings } from "@/lib/strings";
 import { CreateRestaurantForm } from "./create-form";
 import { setRestaurantActive, setWatchBoard } from "./actions";
@@ -22,14 +23,14 @@ export default function AdminRestaurantsPage() {
 
       <section className="flex flex-col gap-3">
         <h2 className="font-medium">{strings.admin.listTitle}</h2>
-        <Suspense fallback={<p>{strings.loading}</p>}>
+        <Suspense fallback={<Loading />}>
           <RestaurantList />
         </Suspense>
       </section>
 
       <section className="flex flex-col gap-3">
         <h2 className="font-medium">Recent errors</h2>
-        <Suspense fallback={<p>{strings.loading}</p>}>
+        <Suspense fallback={<Loading />}>
           <RecentErrors />
         </Suspense>
       </section>
