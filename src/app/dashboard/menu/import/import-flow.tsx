@@ -272,6 +272,9 @@ export function ImportFlow({ existing }: { existing: string[] }) {
                       onChange={(e) => setRow(c.key, r.key, { description: e.target.value })}
                       className="h-10 w-full rounded-lg border border-transparent bg-transparent px-3 text-sm text-zinc-600 outline-none hover:border-zinc-300 focus:border-emerald-600 dark:text-zinc-400 dark:hover:border-zinc-700"
                     />
+                    {badPrice(r) && (
+                      <p className="px-1 text-xs text-red-700 dark:text-red-400">{t.rowNeedsPrice}</p>
+                    )}
                     {(r.dup || r.note) && (
                       <p className="px-1 text-xs text-amber-800 dark:text-amber-300">
                         {r.dup ? t.onMenu : ""}
@@ -307,7 +310,7 @@ export function ImportFlow({ existing }: { existing: string[] }) {
             {t.again}
           </button>
           <div className="flex items-center gap-3">
-            {blocked && <span className="hidden text-sm text-red-700 sm:inline dark:text-red-400">{t.fixPrices}</span>}
+            {blocked && <span className="max-w-48 text-right text-xs text-red-700 sm:max-w-none sm:text-sm dark:text-red-400">{t.fixPrices}</span>}
             <button type="button" className={primary} disabled={saving || blocked || chosen.length === 0} onClick={() => void save()}>
               {saving ? t.adding : t.addN(chosen.length)}
             </button>

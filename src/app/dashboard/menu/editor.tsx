@@ -2,6 +2,7 @@
 
 import { useRef, useState, useTransition } from "react";
 import Link from "next/link";
+import { Camera, ChevronDown, ChevronUp, Trash } from "@/components/icons";
 import { compressImage } from "@/lib/image";
 import { formatAmount } from "@/lib/customer/format";
 import { strings } from "@/lib/strings";
@@ -354,13 +355,13 @@ function CategoryHeader({
       <span className="ml-2 text-sm text-zinc-500">{count}</span>
       <div className="ml-auto flex items-center">
         <button type="button" className={iconBtn} aria-label={t.moveUp} disabled={first} onClick={() => onMove(-1)}>
-          ▲
+          <ChevronUp />
         </button>
         <button type="button" className={iconBtn} aria-label={t.moveDown} disabled={last} onClick={() => onMove(1)}>
-          ▼
+          <ChevronDown />
         </button>
         <button type="button" className={iconBtn} aria-label={t.deleteCategory} onClick={onDelete}>
-          ✕
+          <Trash />
         </button>
       </div>
     </div>
@@ -424,10 +425,10 @@ function DishList({
             </button>
             <div className="hidden shrink-0 sm:flex">
               <button type="button" className={iconBtn} aria-label={t.moveUp} disabled={i === 0} onClick={() => move(catId, d.id, -1)}>
-                ▲
+                <ChevronUp />
               </button>
               <button type="button" className={iconBtn} aria-label={t.moveDown} disabled={i === dishes.length - 1} onClick={() => move(catId, d.id, 1)}>
-                ▼
+                <ChevronDown />
               </button>
             </div>
           </div>
@@ -499,7 +500,7 @@ function PhotoButton({
           // eslint-disable-next-line @next/next/no-img-element
           <img src={dish.imageUrl} alt="" className="h-full w-full object-cover" />
         ) : (
-          <span aria-hidden>{busy ? "…" : "+ 📷"}</span>
+          busy ? <span aria-hidden>…</span> : <Camera className="h-5 w-5" />
         )}
         {busy && dish.imageUrl && <span className="absolute inset-0 flex items-center justify-center bg-black/50 text-white">…</span>}
       </button>

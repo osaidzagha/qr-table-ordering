@@ -417,7 +417,8 @@ export const strings = {
     onMenu: "Already on your menu",
     addN: (n: number) => (n === 1 ? "Add 1 dish" : `Add ${n} dishes`),
     adding: "Adding...",
-    fixPrices: "Fix the highlighted prices to continue.",
+    fixPrices: "Some dishes need a price. Add one or untick them.",
+    rowNeedsPrice: "Add a price, or untick this dish to skip it.",
     warnings: "Worth a look",
   },
 } as const;

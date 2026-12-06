@@ -14,22 +14,22 @@ export default function AdminRestaurantsPage() {
       <h1 className="text-2xl font-semibold tracking-tight">{strings.admin.title}</h1>
 
       <section className="flex flex-col gap-3">
+        <h2 className="text-lg font-semibold">{strings.admin.listTitle}</h2>
+        <Suspense fallback={<Loading />}>
+          <RestaurantList />
+        </Suspense>
+      </section>
+
+      <section className="flex flex-col gap-4 rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
         <div>
-          <h2 className="font-medium">{strings.admin.addTitle}</h2>
+          <h2 className="text-lg font-semibold">{strings.admin.addTitle}</h2>
           <p className="text-sm text-zinc-600 dark:text-zinc-400">{strings.admin.addHint}</p>
         </div>
         <CreateRestaurantForm />
       </section>
 
       <section className="flex flex-col gap-3">
-        <h2 className="font-medium">{strings.admin.listTitle}</h2>
-        <Suspense fallback={<Loading />}>
-          <RestaurantList />
-        </Suspense>
-      </section>
-
-      <section className="flex flex-col gap-3">
-        <h2 className="font-medium">Recent errors</h2>
+        <h2 className="text-lg font-semibold">Recent errors</h2>
         <Suspense fallback={<Loading />}>
           <RecentErrors />
         </Suspense>
@@ -42,6 +42,10 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
   dateStyle: "medium",
   timeZone: "Asia/Amman",
 });
+
+function tabletOnline(seenAt: string | null) {
+  return !!seenAt && Date.now() - new Date(seenAt).getTime() < 3 * 60000;
+}
 
 function tabletStatus(seenAt: string | null, watch: boolean) {
   if (!seenAt) return `Tablet: never opened${watch ? "" : " (check off)"}`;
@@ -84,7 +88,7 @@ async function RestaurantList() {
           <li key={r.id} className="flex flex-wrap items-center justify-between gap-3 p-4">
             <div className="flex min-w-0 flex-col gap-0.5">
               <div className="flex items-center gap-2">
-                <span className="truncate font-medium">{r.name}</span>
+                <span className="truncate text-base font-semibold">{r.name}</span>
                 <span
                   className={
                     r.is_active
@@ -98,7 +102,10 @@ async function RestaurantList() {
               <span className="text-sm text-zinc-600 dark:text-zinc-400">
                 /{r.slug} · {dateFormat.format(new Date(r.created_at))}
               </span>
-              <span className="text-sm text-zinc-600 dark:text-zinc-400">{tabletStatus(r.board_seen_at, r.watch_board)}</span>
+              <span className="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
+                <span aria-hidden className={`h-2 w-2 rounded-full ${tabletOnline(r.board_seen_at) ? "bg-emerald-500" : "bg-zinc-300 dark:bg-zinc-600"}`} />
+                {tabletStatus(r.board_seen_at, r.watch_board)}
+              </span>
               {owner && (
                 <span className="text-sm text-zinc-600 dark:text-zinc-400">
                   {strings.admin.owner}: {owner.name}
@@ -106,7 +113,7 @@ async function RestaurantList() {
                 </span>
               )}
             </div>
-            <div className="flex items-start gap-2">
+            <div className="flex flex-wrap items-start gap-2">
             {owner && <OwnerPassword ownerId={owner.id} />}
             <form action={setWatchBoard.bind(null, r.id, !r.watch_board)}>
               <button

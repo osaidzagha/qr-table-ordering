@@ -1,3 +1,4 @@
+import { ChevronDown, ChevronUp } from "@/components/icons";
 import { formatAmount } from "@/lib/customer/format";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
@@ -73,13 +74,13 @@ async function Editor({ params }: { params: PageProps<"/dashboard/menu/options/[
                     <input type="hidden" name="id" value={c.id} />
                     <input type="hidden" name="group_id" value={id} />
                     <input type="hidden" name="direction" value="up" />
-                    <button type="submit" disabled={index === 0} aria-label={t.moveUp} className={smallButton}>▲</button>
+                    <button type="submit" disabled={index === 0} aria-label={t.moveUp} className={smallButton}><ChevronUp /></button>
                   </form>
                   <form action={moveChoice}>
                     <input type="hidden" name="id" value={c.id} />
                     <input type="hidden" name="group_id" value={id} />
                     <input type="hidden" name="direction" value="down" />
-                    <button type="submit" disabled={index === choices.length - 1} aria-label={t.moveDown} className={smallButton}>▼</button>
+                    <button type="submit" disabled={index === choices.length - 1} aria-label={t.moveDown} className={smallButton}><ChevronDown /></button>
                   </form>
                   <form action={saveChoice} className="flex min-w-0 flex-1 items-center gap-2">
                     <input type="hidden" name="id" value={c.id} />
