@@ -24,7 +24,7 @@ async function Header() {
   return (
     <header className="flex h-16 items-center justify-between gap-4 border-b border-zinc-200 bg-white px-4 dark:border-zinc-800 dark:bg-zinc-950">
       <div className="flex min-w-0 items-center gap-6">
-        <span className="hidden items-center truncate text-lg font-semibold tracking-tight sm:flex">
+        <span className="hidden items-center truncate font-[family-name:'Playfair_Display_Variable',Georgia,serif] text-xl font-semibold tracking-tight sm:flex">
           {session.restaurant?.name ?? strings.appName}
         </span>
         <DashboardNav
@@ -48,7 +48,7 @@ async function Header() {
           {session.name || strings.roles[session.role]}
         </Link>
         <form action={signOut}>
-          <button type="submit" className="rounded-md border border-zinc-300 px-3 py-1.5 dark:border-zinc-700">
+          <button type="submit" className="rounded-full border border-zinc-300 px-4 py-2 hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800">
             {strings.nav.signOut}
           </button>
         </form>

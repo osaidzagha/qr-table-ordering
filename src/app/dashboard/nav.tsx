@@ -17,9 +17,9 @@ export function DashboardNav({ items }: { items: NavItem[] }) {
             key={i.href}
             href={i.href}
             aria-current={on ? "page" : undefined}
-            className={`shrink-0 rounded-full px-3.5 py-2 transition-colors ${
+            className={`shrink-0 rounded-full px-4 py-2 transition-colors ${
               on
-                ? "bg-emerald-100 font-semibold text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200"
+                ? "bg-emerald-700 font-medium text-white dark:bg-emerald-500 dark:text-emerald-950"
                 : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
             }`}
           >

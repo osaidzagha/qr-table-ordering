@@ -13,18 +13,33 @@ async function RedirectIfSignedIn() {
 
 export default function LoginPage() {
   return (
-    <main className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center gap-6 px-4 py-12">
+    <main className="grid min-h-full flex-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
       <Suspense>
         <RedirectIfSignedIn />
       </Suspense>
-      <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold">{strings.login.title}</h1>
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          {strings.login.subtitle}
-        </p>
-      </div>
-      <LoginForm />
-      <p className="text-sm text-zinc-600 dark:text-zinc-400">Forgot your password? Staff ask the owner. Owners contact support.</p>
+
+      <section className="relative hidden flex-col justify-between overflow-hidden bg-emerald-700 p-12 text-white lg:flex">
+        <span className="font-[family-name:'Playfair_Display_Variable',Georgia,serif] text-2xl font-semibold tracking-tight">{strings.appName}</span>
+        <div className="max-w-md">
+          <p className="font-[family-name:'Playfair_Display_Variable',Georgia,serif] text-4xl leading-tight font-semibold">
+            Orders from every table, straight to your staff.
+          </p>
+          <p className="mt-4 text-base text-emerald-100/80">Guests scan, order and pay at the table. Your team sees every order the moment it is placed.</p>
+        </div>
+        <div className="h-px w-16 bg-[#e6cf98]" />
+      </section>
+
+      <section className="flex flex-col justify-center px-6 py-12 sm:px-12">
+        <div className="mx-auto flex w-full max-w-sm flex-col gap-8">
+          <span className="font-[family-name:'Playfair_Display_Variable',Georgia,serif] text-xl font-semibold tracking-tight lg:hidden">{strings.appName}</span>
+          <div className="flex flex-col gap-2">
+            <h1 className="text-3xl font-semibold tracking-tight">{strings.login.title}</h1>
+            <p className="text-base text-zinc-600 dark:text-zinc-400">{strings.login.subtitle}</p>
+          </div>
+          <LoginForm />
+          <p className="text-sm text-zinc-500">Forgot your password? Staff ask the owner. Owners contact support.</p>
+        </div>
+      </section>
     </main>
   );
 }
