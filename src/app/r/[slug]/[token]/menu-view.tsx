@@ -125,7 +125,7 @@ export function MenuView({
             href={`/o/${active.id}?s=${active.secret}`}
             className="flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-sm ring-1 ring-zinc-200 dark:bg-zinc-900 dark:ring-zinc-800"
           >
-            <span aria-hidden className="pulse-dot h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--brand)]" />
+            <span aria-hidden className="pulse-dot h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--brand)] dark:bg-[var(--gold)]" />
             <span className="flex-1 text-sm">
               <span className="font-semibold">{t.activeOrderTitle(active.number)}</span>
               <span className="text-zinc-500"> · {activeStep ?? t.trackIt}</span>

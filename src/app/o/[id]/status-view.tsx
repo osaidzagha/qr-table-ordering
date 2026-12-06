@@ -120,11 +120,11 @@ export function StatusView({
                         done
                           ? "bg-[var(--brand)] text-[var(--on-brand)]"
                           : now
-                            ? "bg-[var(--brand)]/10 ring-2 ring-[var(--brand)]"
+                            ? "bg-[var(--brand)]/10 ring-2 ring-[var(--brand)] dark:ring-[var(--gold)]"
                             : "ring-2 ring-zinc-200 dark:ring-zinc-700"
                       }`}
                     >
-                      {done ? <Check className="h-4 w-4" /> : now ? <span className="pulse-dot h-2.5 w-2.5 rounded-full bg-[var(--brand)]" /> : null}
+                      {done ? <Check className="h-4 w-4" /> : now ? <span className="pulse-dot h-2.5 w-2.5 rounded-full bg-[var(--brand)] dark:bg-[var(--gold)]" /> : null}
                     </span>
                     {i < steps.length - 1 && <span className={`my-1 w-0.5 flex-1 rounded-full ${done ? "bg-[var(--brand)]" : "bg-zinc-200 dark:bg-zinc-800"}`} />}
                   </div>
