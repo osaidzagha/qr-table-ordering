@@ -1,17 +1,18 @@
-import Link from "next/link";
+import { Suspense } from "react";
 import { strings } from "@/lib/strings";
+import { MenuSubNav } from "./sub-nav";
 
 export default function MenuLayout({ children }: LayoutProps<"/dashboard/menu">) {
   return (
     <div className="flex flex-1 flex-col">
-      <nav className="flex gap-4 border-b border-zinc-200 px-4 text-sm dark:border-zinc-800">
-        <Link href="/dashboard/menu" className="py-3 font-medium">
-          {strings.menu.tabs.items}
-        </Link>
-        <Link href="/dashboard/menu/options" className="py-3 font-medium">
-          {strings.menu.tabs.options}
-        </Link>
-      </nav>
+      <Suspense fallback={<div className="h-12 border-b border-zinc-200 dark:border-zinc-800" />}>
+        <MenuSubNav
+          items={[
+            { href: "/dashboard/menu", label: strings.menu.tabs.items },
+            { href: "/dashboard/menu/options", label: strings.menu.tabs.options },
+          ]}
+        />
+      </Suspense>
       {children}
     </div>
   );

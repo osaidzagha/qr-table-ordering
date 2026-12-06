@@ -125,9 +125,11 @@ export function MenuEditor({
           <p className="text-sm text-zinc-600 dark:text-zinc-400">{t.hint}</p>
         </div>
         <div className="flex gap-2">
-          <Link href="/dashboard/menu/import" className={`${secondary} flex items-center`}>
-            {t.importLink}
-          </Link>
+          {!empty && (
+            <Link href="/dashboard/menu/import" className={`${secondary} flex items-center`}>
+              {t.importLink}
+            </Link>
+          )}
           {previewUrl && (
             <Link href={previewUrl} target="_blank" className={`${secondary} flex items-center`}>
               {t.preview}
@@ -146,14 +148,14 @@ export function MenuEditor({
         <section className="rounded-2xl border border-dashed border-zinc-300 p-8 text-center dark:border-zinc-700">
           <h2 className="text-lg font-semibold">{t.startTitle}</h2>
           <p className="mx-auto mt-1 max-w-sm text-sm text-zinc-600 dark:text-zinc-400">{t.startBody}</p>
-          <div className="mt-5 flex flex-col items-center gap-2">
-            <Link href="/dashboard/menu/import" className={`${primary} flex items-center`}>
+          <div className="mx-auto mt-6 flex max-w-xs flex-col items-stretch gap-3">
+            <Link href="/dashboard/menu/import" className={`${primary} flex items-center justify-center`}>
               {t.importLink}
             </Link>
-            <button type="button" className={secondary} onClick={() => start(() => quickStart())} disabled={pending}>
+            <button type="button" className={`${secondary} h-auto min-h-11 py-2`} onClick={() => start(() => quickStart())} disabled={pending}>
               {t.startQuick}
             </button>
-            <button type="button" className="text-sm underline" onClick={() => setNewCat("")}>
+            <button type="button" className="py-1 text-sm text-zinc-500 underline" onClick={() => setNewCat("")}>
               {t.startOwn}
             </button>
           </div>
@@ -287,11 +289,6 @@ export function MenuEditor({
         )
       )}
 
-      <p className="text-sm text-zinc-600 dark:text-zinc-400">
-        <Link href="/dashboard/menu/options" className="underline">
-          {t.manageChoices}
-        </Link>
-      </p>
     </div>
   );
 }

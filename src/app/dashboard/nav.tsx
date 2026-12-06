@@ -2,14 +2,20 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 
 export type NavItem = { href: string; label: string };
 
 /** Top navigation with the current section marked. Scrolls sideways on small screens. */
 export function DashboardNav({ items }: { items: NavItem[] }) {
   const path = usePathname();
+  const nav = useRef<HTMLElement>(null);
+  // On a phone the bar scrolls sideways: keep the current section in view.
+  useEffect(() => {
+    nav.current?.querySelector<HTMLElement>('[aria-current="page"]')?.scrollIntoView({ inline: "center", block: "nearest" });
+  }, [path]);
   return (
-    <nav aria-label="Main" className="no-scrollbar flex min-w-0 items-center gap-1 overflow-x-auto text-sm">
+    <nav ref={nav} aria-label="Main" className="no-scrollbar flex min-w-0 items-center gap-1 overflow-x-auto text-sm">
       {items.map((i) => {
         const on = path === i.href || path.startsWith(`${i.href}/`);
         return (
