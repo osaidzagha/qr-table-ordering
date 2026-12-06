@@ -25,40 +25,47 @@ export async function SetupChecklist({ restaurantId, slug }: { restaurantId: str
   ];
   const previewToken = tables.data?.[0]?.token;
 
+  const doneCount = steps.filter((x) => x.done).length;
+
   return (
-    <section className="mx-auto w-full max-w-3xl p-4">
-      <h1 className="text-2xl font-semibold tracking-tight">{t.title}</h1>
-      <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{t.hint}</p>
-      <ol className="mt-5 divide-y divide-zinc-200 border-y border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
-        {steps.map((s) => (
-          <li key={s.title} className="flex items-center gap-4 py-4">
-            <span
-              aria-hidden
-              className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 text-xs ${
-                s.done ? "border-emerald-600 bg-emerald-600 text-white" : "border-zinc-300 dark:border-zinc-600"
-              }`}
-            >
-              {s.done ? "✓" : ""}
-            </span>
-            <div className="min-w-0 flex-1">
-              <div className={`font-medium ${s.done ? "text-zinc-500 line-through" : ""}`}>{s.title}</div>
-              {!s.done && <div className="text-sm text-zinc-600 dark:text-zinc-400">{s.body}</div>}
-            </div>
-            {s.done ? (
-              <span className="text-sm text-zinc-500">{t.done}</span>
-            ) : (
-              <Link href={s.href} className="shrink-0 rounded-lg bg-emerald-700 hover:bg-emerald-800 px-4 py-2 text-sm font-medium text-white dark:bg-emerald-500 dark:text-emerald-950 dark:hover:bg-emerald-400">
-                {s.cta}
-              </Link>
-            )}
-          </li>
-        ))}
-      </ol>
-      {hasTable && hasMenu && previewToken && (
-        <Link href={`/r/${slug}/${previewToken}`} className="mt-4 inline-block text-sm underline">
-          {t.preview}
-        </Link>
-      )}
+    <section className="mx-auto w-full max-w-3xl p-4 pb-0">
+      <div className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="flex items-baseline justify-between gap-3">
+          <h1 className="text-xl font-semibold tracking-tight">{t.title}</h1>
+          <span className="text-sm text-zinc-500 tabular-nums">{doneCount} of {steps.length} done</span>
+        </div>
+        <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
+          <div className="h-full rounded-full bg-emerald-600 transition-all" style={{ width: `${(doneCount / steps.length) * 100}%` }} />
+        </div>
+        <ol className="mt-2 divide-y divide-zinc-100 dark:divide-zinc-800">
+          {steps.map((s) => (
+            <li key={s.title} className="flex items-center gap-4 py-3.5">
+              <span
+                aria-hidden
+                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 text-xs ${
+                  s.done ? "border-emerald-600 bg-emerald-600 text-white" : "border-zinc-300 dark:border-zinc-600"
+                }`}
+              >
+                {s.done ? "✓" : ""}
+              </span>
+              <div className="min-w-0 flex-1">
+                <div className={`font-medium ${s.done ? "text-zinc-500" : ""}`}>{s.title}</div>
+                {!s.done && <div className="text-sm text-zinc-500">{s.body}</div>}
+              </div>
+              {!s.done && (
+                <Link href={s.href} className="shrink-0 rounded-full bg-emerald-700 px-4 py-2 text-sm font-medium whitespace-nowrap text-white hover:bg-emerald-800 dark:bg-emerald-500 dark:text-emerald-950 dark:hover:bg-emerald-400">
+                  {s.cta}
+                </Link>
+              )}
+            </li>
+          ))}
+        </ol>
+        {hasTable && hasMenu && previewToken && (
+          <Link href={`/r/${slug}/${previewToken}`} className="mt-2 inline-block text-sm text-emerald-700 underline dark:text-emerald-400">
+            {t.preview}
+          </Link>
+        )}
+      </div>
     </section>
   );
 }

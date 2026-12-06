@@ -317,8 +317,8 @@ export function OrdersBoard({
       {notice && <p role="status" className="rounded-lg bg-amber-100 p-3 text-sm text-amber-900">{notice}</p>}
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-xl font-semibold">{t.title}</h1>
-        <div className="flex items-center gap-3">
+        <h1 className="text-2xl font-semibold tracking-tight">{t.title}</h1>
+        <div className="flex items-center gap-4">
           {(hasOrderAlert || hasRequestAlert) && started && (
             <button type="button" onClick={silence} className={smallButton}>{t.silence}</button>
           )}
@@ -399,12 +399,13 @@ export function OrdersBoard({
 
       <div className="grid flex-1 gap-4 md:grid-cols-3">
         {COLUMNS.map((c) => (
-          <section key={c} className={`${tab === c ? "flex" : "hidden"} flex-col gap-3 md:flex`}>
-            <h2 className="hidden text-base font-semibold text-zinc-700 md:block dark:text-zinc-300">
-              {t.columns[c]} ({byStatus(c).length})
+          <section key={c} className={`${tab === c ? "flex" : "hidden"} flex-col gap-3 rounded-2xl bg-zinc-100/70 p-3 md:flex dark:bg-zinc-900/50`}>
+            <h2 className="hidden items-center gap-2 px-1 text-base font-semibold md:flex">
+              {t.columns[c]}
+              <span className="rounded-full bg-white px-2 py-0.5 text-sm font-medium text-zinc-600 tabular-nums dark:bg-zinc-800 dark:text-zinc-300">{byStatus(c).length}</span>
             </h2>
             {byStatus(c).length === 0 ? (
-              <p className="text-sm text-zinc-500">{t.empty}</p>
+              <p className="py-10 text-center text-sm text-zinc-400">{t.empty}</p>
             ) : (
               <ul className="flex flex-col gap-3">
                 {byStatus(c).map((o) => (
