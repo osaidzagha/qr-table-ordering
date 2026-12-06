@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { requireSession } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
@@ -7,6 +8,8 @@ import { Loading } from "@/components/loading";
 import { PasswordForm } from "./password-form";
 import { StaffForm } from "./staff-form";
 import { removeStaff } from "./staff-actions";
+
+export const metadata: Metadata = { title: "Account" };
 
 const card = "flex flex-col gap-4 rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900";
 

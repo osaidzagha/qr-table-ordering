@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getOrderStatus } from "./actions";
 import { StatusView } from "./status-view";
 import { Loading } from "@/components/loading";
 import { strings } from "@/lib/strings";
+
+export const metadata: Metadata = { title: { absolute: "Your order" } };
 
 export default function OrderPage({ params, searchParams }: PageProps<"/o/[id]">) {
   return (

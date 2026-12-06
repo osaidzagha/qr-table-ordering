@@ -1,7 +1,8 @@
 // All user-facing text lives here (never hardcode strings in components),
 // so adding Arabic later is a small job. See SPEC.md section 2.
 export const strings = {
-  appName: "menu-app",
+  // Placeholder until the brand name is chosen. Change it here only.
+  appName: "QR Ordering",
   home: {
     tagline: "QR table ordering for restaurants and cafes.",
     signIn: "Staff sign in",

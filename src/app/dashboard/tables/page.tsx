@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { brandOf } from "@/lib/branding";
 import { Suspense } from "react";
 import { requireSession } from "@/lib/auth";
@@ -6,6 +7,8 @@ import { Loading } from "@/components/loading";
 import { strings } from "@/lib/strings";
 import { AddTablesForm } from "./add-form";
 import { TableList } from "./table-list";
+
+export const metadata: Metadata = { title: "Tables" };
 
 const t = strings.tables;
 

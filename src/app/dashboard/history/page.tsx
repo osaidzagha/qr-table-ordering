@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { requireSession } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { formatAmount, tableName } from "@/lib/customer/format";
 import { BOARD_ORDER_SELECT, tableLabel, type BoardOrder } from "../orders/types";
+
+export const metadata: Metadata = { title: "History" };
 
 // Jordan has used one fixed offset (UTC+3) since 2022.
 const OFFSET = "+03:00";

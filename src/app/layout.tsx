@@ -4,9 +4,10 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/nunito";
 import "@fontsource-variable/playfair-display";
 import "./globals.css";
+import { strings } from "@/lib/strings";
 
 export const metadata: Metadata = {
-  title: "menu-app",
+  title: { default: strings.appName, template: `%s · ${strings.appName}` },
   description: "QR table ordering for restaurants and cafes.",
   robots: { index: false, follow: false },
 };

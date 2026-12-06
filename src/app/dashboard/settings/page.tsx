@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { requireSession } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
@@ -5,6 +6,8 @@ import { Loading } from "@/components/loading";
 import { strings } from "@/lib/strings";
 import { SettingsForm } from "./settings-form";
 import { brandOf } from "@/lib/branding";
+
+export const metadata: Metadata = { title: "Settings" };
 
 export default function SettingsPage() {
   return (

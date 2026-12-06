@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { requireSession } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
@@ -6,6 +7,8 @@ import { strings } from "@/lib/strings";
 import { OrdersBoard } from "./board";
 import { SetupChecklist } from "./setup-checklist";
 import { BOARD_ORDER_SELECT, BOARD_REQUEST_SELECT, type BoardOrder, type BoardRequest } from "./types";
+
+export const metadata: Metadata = { title: "Orders" };
 
 export default function OrdersPage() {
   return (

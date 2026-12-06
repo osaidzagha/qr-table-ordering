@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { getSession, homeFor } from "@/lib/auth";
 import { strings } from "@/lib/strings";
 import { LoginForm } from "./login-form";
+
+export const metadata: Metadata = { title: "Sign in" };
 
 // Already signed in? Skip the form. Runs at request time inside Suspense so the page shell stays static.
 async function RedirectIfSignedIn() {

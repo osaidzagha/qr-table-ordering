@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getCustomerContext } from "@/lib/customer/data";
 import { Loading } from "@/components/loading";
 import { strings } from "@/lib/strings";
 import { Notice } from "@/components/notice";
 import { CartView } from "./cart-view";
+
+export const metadata: Metadata = { title: { absolute: "Your order" } };
 
 const t = strings.customer;
 
