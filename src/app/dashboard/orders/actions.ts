@@ -61,3 +61,16 @@ export async function boardHeartbeat(): Promise<void> {
     .update({ board_seen_at: new Date().toISOString() })
     .eq("id", session.restaurant.id);
 }
+
+/** Staff and owners mark a dish sold out (or back) from the board. RLS and a trigger limit staff to this one column. */
+export async function setItemAvailable(id: string, available: boolean): Promise<boolean> {
+  const { restaurantId, supabase } = await context();
+  if (typeof id !== "string") return false;
+  const { data, error } = await supabase
+    .from("items")
+    .update({ is_available: !!available })
+    .eq("id", id)
+    .eq("restaurant_id", restaurantId)
+    .select("id");
+  return !error && !!data?.length;
+}

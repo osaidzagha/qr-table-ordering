@@ -91,10 +91,10 @@ body {
 .no-scrollbar::-webkit-scrollbar { display: none; }
 :focus-visible { outline: 2px solid var(--brand, #111); outline-offset: 2px; }
 
-/* Customer pages: use a lighter brand shade on the dark theme so it stays visible. */
+/* Customer pages keep the restaurant's true colour in dark mode too; fills carry a faint light edge so they still separate from the page. */
 .adapt { --brand: var(--brand-l); --on-brand: var(--on-brand-l); }
 @media (prefers-color-scheme: dark) {
-  .adapt { --brand: var(--brand-d); --on-brand: var(--on-brand-d); }
+  .adapt { --brand: var(--brand-l); --on-brand: var(--on-brand-l); --brand-line: rgba(255,255,255,0.12); }
 }
 
 /* Display serif for names and headings; everything else stays in the sans for legibility. */

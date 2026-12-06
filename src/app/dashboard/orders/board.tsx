@@ -5,6 +5,8 @@ import { createClient } from "@/lib/supabase/client";
 import { createAlertAudio, type AlertAudio } from "@/lib/alert-sound";
 import { strings } from "@/lib/strings";
 import { tableName } from "@/lib/customer/format";
+import { SoldOutPanel, type BoardDish } from "./sold-out";
+import { useRouter } from "next/navigation";
 import { boardHeartbeat, resolveRequest, setOrderingPaused, setOrderStatus } from "./actions";
 import {
   BOARD_ORDER_SELECT,
@@ -33,7 +35,9 @@ export function OrdersBoard({
   initialRequests,
   initialPaused,
   payFirst,
+  dishes,
 }: {
+  dishes: BoardDish[];
   initialOrders: BoardOrder[];
   initialRequests: BoardRequest[];
   initialPaused: boolean;
@@ -42,6 +46,9 @@ export function OrdersBoard({
   const [orders, setOrders] = useState(initialOrders);
   const [requests, setRequests] = useState(initialRequests);
   const [paused, setPaused] = useState(initialPaused);
+  const [soldOutOpen, setSoldOutOpen] = useState(false);
+  const router = useRouter();
+  const soldOutCount = dishes.filter((d) => !d.available).length;
   const [connected, setConnected] = useState(true);
   const [now, setNow] = useState(0);
   const [tab, setTab] = useState<(typeof COLUMNS)[number]>("new");
@@ -324,6 +331,11 @@ export function OrdersBoard({
           {(hasOrderAlert || hasRequestAlert) && started && (
             <button type="button" onClick={silence} className={smallButton}>{t.silence}</button>
           )}
+          {dishes.length > 0 && (
+            <button type="button" onClick={() => setSoldOutOpen(true)} className={smallButton}>
+              Sold out{soldOutCount > 0 ? ` (${soldOutCount})` : ""}
+            </button>
+          )}
           <label className="flex items-center gap-2 text-sm font-medium">
             <button
               type="button"
@@ -418,6 +430,16 @@ export function OrdersBoard({
           </section>
         ))}
       </div>
+
+      {soldOutOpen && (
+        <SoldOutPanel
+          dishes={dishes}
+          onClose={() => {
+            setSoldOutOpen(false);
+            router.refresh();
+          }}
+        />
+      )}
 
       {undo && (
         <div role="status" className="fixed inset-x-0 bottom-0 z-30 p-4">

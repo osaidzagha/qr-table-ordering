@@ -4,7 +4,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import type { MenuData, MenuItem } from "@/lib/customer/data";
 import { formatFils, tableName } from "@/lib/customer/format";
-import { addLine, readActiveOrder, useCart, type ActiveOrder } from "@/lib/customer/cart-store";
+import { addLine, markOrderDone, readActiveOrder, useCart, type ActiveOrder } from "@/lib/customer/cart-store";
+import { getOrderStatus } from "@/app/o/[id]/actions";
 import { strings } from "@/lib/strings";
 import { themeStyle, type Theme } from "@/lib/branding";
 import { ChevronRight, Plus, Search } from "@/components/icons";
@@ -32,6 +33,7 @@ export function MenuView({
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState<MenuItem | null>(null);
   const [active, setActive] = useState<ActiveOrder | null>(null);
+  const [activeStep, setActiveStep] = useState<string | null>(null);
   const [current, setCurrent] = useState<string | null>(null);
   const [bump, setBump] = useState(0);
   const tabsRef = useRef<HTMLElement>(null);
@@ -39,8 +41,21 @@ export function MenuView({
 
   useEffect(() => {
     // Read after mount: localStorage does not exist on the server.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setActive(readActiveOrder(token));
+    const a = readActiveOrder(token);
+    if (!a) return;
+    let alive = true;
+    // Only show the banner for an order that is still in progress.
+    getOrderStatus(a.id, a.secret)
+      .then((d) => {
+        if (!alive) return;
+        if (!d || d.status === "served" || d.status === "cancelled") return markOrderDone(a.id);
+        setActive(a);
+        setActiveStep(d.status === "new" && d.payFirst ? strings.customer.status.paidReceived : strings.customer.status.steps[d.status]);
+      })
+      .catch(() => alive && setActive(a));
+    return () => {
+      alive = false;
+    };
   }, [token]);
 
   const sections = useMemo(() => {
@@ -113,7 +128,7 @@ export function MenuView({
             <span aria-hidden className="pulse-dot h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--brand)]" />
             <span className="flex-1 text-sm">
               <span className="font-semibold">{t.activeOrderTitle(active.number)}</span>
-              <span className="text-zinc-500"> · {t.trackIt}</span>
+              <span className="text-zinc-500"> · {activeStep ?? t.trackIt}</span>
             </span>
             <ChevronRight className="h-4 w-4 text-zinc-400" />
           </Link>

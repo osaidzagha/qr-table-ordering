@@ -79,7 +79,7 @@ export function StatusView({
         <p className="font-display relative mt-6 text-[28px] leading-tight font-semibold text-balance">{headline}</p>
       </header>
 
-      <div className="-mt-10 flex flex-col items-center gap-4 px-5">
+      <div className="relative z-10 -mt-10 flex flex-col items-center gap-4 px-5">
         <div className={`${card} flex items-center justify-between`}>
           <div>
             <div className="text-xs font-medium text-zinc-500">{t.orderNumber}</div>
