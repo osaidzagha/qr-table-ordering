@@ -20,6 +20,18 @@
   --color-zinc-800: #2a2822;
   --color-zinc-900: #1b1a16;
   --color-zinc-950: #0f0f0c;
+  /* Brand green replaces the stock emerald everywhere, so every button and highlight matches the brand. */
+  --color-emerald-50: #f1f6f3;
+  --color-emerald-100: #e1ece5;
+  --color-emerald-200: #c2d8ca;
+  --color-emerald-300: #93b8a2;
+  --color-emerald-400: #5f9a7c;
+  --color-emerald-500: #3f7a5e;
+  --color-emerald-600: #2b5a44;
+  --color-emerald-700: #1f3d2f;
+  --color-emerald-800: #172e24;
+  --color-emerald-900: #10221a;
+  --color-emerald-950: #0a1812;
   --radius-lg: 0.75rem;
   --radius-xl: 1rem;
   --radius-2xl: 1.25rem;
@@ -37,6 +49,18 @@
     --foreground: #efece4;
     --gold: #d4b06a;
   }
+}
+
+@layer base {
+/* Follow the device's light or dark setting for form controls too, and never let a field fall back to black text. */
+:root { color-scheme: light dark; }
+input, select, textarea, button { color: inherit; font: inherit; }
+input::placeholder, textarea::placeholder { color: var(--color-zinc-400); opacity: 1; }
+select option { background: var(--background); color: var(--foreground); }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--color-emerald-700); }
+@media (prefers-color-scheme: dark) {
+  input[type="checkbox"], input[type="radio"] { accent-color: var(--color-emerald-500); }
+}
 }
 
 body {

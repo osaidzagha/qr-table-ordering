@@ -16,7 +16,7 @@ const primary =
   "h-12 rounded-xl bg-emerald-700 px-5 font-medium text-white hover:bg-emerald-800 disabled:opacity-50 dark:bg-emerald-500 dark:text-emerald-950 dark:hover:bg-emerald-400";
 const secondary = "h-12 rounded-xl border border-zinc-300 px-5 text-sm font-medium dark:border-zinc-700";
 const field =
-  "h-12 w-full rounded-xl border border-zinc-300 bg-transparent px-3 text-base outline-none focus:border-emerald-600 dark:border-zinc-700 dark:focus:border-emerald-500";
+  "h-12 rounded-xl border border-zinc-300 bg-transparent px-3 text-base outline-none focus:border-emerald-600 dark:border-zinc-700 dark:focus:border-emerald-500";
 
 type Picked = { file: File; url: string | null };
 type Row = { key: string; name: string; description: string; price: string; note: string; on: boolean; dup: boolean };
@@ -233,7 +233,7 @@ export function ImportFlow({ existing }: { existing: string[] }) {
                 value={c.name}
                 maxLength={80}
                 onChange={(e) => setCats((all) => all && all.map((x) => (x.key === c.key ? { ...x, name: e.target.value } : x)))}
-                className={`${field} text-lg font-semibold`}
+                className={`${field} w-full min-w-0 text-lg font-semibold`}
               />
             </div>
             <ul className="flex flex-col divide-y divide-zinc-200 dark:divide-zinc-800">
@@ -253,7 +253,7 @@ export function ImportFlow({ existing }: { existing: string[] }) {
                         value={r.name}
                         maxLength={120}
                         onChange={(e) => setRow(c.key, r.key, { name: e.target.value })}
-                        className={field}
+                        className={`${field} min-w-0 flex-1`}
                       />
                       <input
                         aria-label={t.price}
