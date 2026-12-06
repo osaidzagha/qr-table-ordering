@@ -1,7 +1,7 @@
 import "server-only";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { toFils } from "./format";
-import { makeTheme, type Theme } from "@/lib/branding";
+import { brandOf, makeTheme, type Theme } from "@/lib/branding";
 
 export type MenuChoice = { id: string; name: string; delta: number; available: boolean };
 export type MenuGroup = {
@@ -30,7 +30,7 @@ export type CustomerContext =
   | { state: "unavailable" }
   | {
       state: "ok";
-      restaurant: { id: string; name: string; logoUrl: string | null; paused: boolean; offline: boolean; payFirst: boolean };
+      restaurant: { id: string; name: string; logoUrl: string | null; coverUrl: string | null; paused: boolean; offline: boolean; payFirst: boolean };
       theme: Theme;
       table: { id: string; label: string };
     };
@@ -46,7 +46,7 @@ export async function getCustomerContext(slug: string, token: string): Promise<C
   const { data: row } = await admin
     .from("tables")
     .select(
-      "id, label, is_active, restaurants!inner(id, name, logo_url, is_active, ordering_paused, pay_first, board_seen_at, watch_board)",
+      "id, label, is_active, restaurants!inner(id, name, logo_url, cover_url, brand_color, is_active, ordering_paused, pay_first, board_seen_at, watch_board)",
     )
     .eq("token", token)
     .eq("restaurants.slug", slug)
@@ -66,11 +66,12 @@ export async function getCustomerContext(slug: string, token: string): Promise<C
       id: restaurant.id,
       name: restaurant.name,
       logoUrl: restaurant.logo_url,
+      coverUrl: restaurant.cover_url,
       paused: restaurant.ordering_paused || offline,
       offline,
       payFirst: restaurant.pay_first,
     },
-    theme: makeTheme(),
+    theme: makeTheme(brandOf(restaurant.brand_color)),
     table: { id: table.id, label: table.label },
   };
 }

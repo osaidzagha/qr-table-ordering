@@ -1,7 +1,7 @@
 "use server";
 
 import { createAdminClient } from "@/lib/supabase/admin";
-import { makeTheme, type Theme } from "@/lib/branding";
+import { brandOf, makeTheme, type Theme } from "@/lib/branding";
 
 export type OrderStatusData = {
   number: number;
@@ -12,6 +12,8 @@ export type OrderStatusData = {
   lines: { name: string; qty: number; options: string; note: string }[];
   orderMoreUrl: string;
   reviewUrl: string | null;
+  restaurantName: string;
+  logoUrl: string | null;
   theme: Theme;
 } | null;
 
@@ -27,7 +29,7 @@ export async function getOrderStatus(id: string, secret: string): Promise<OrderS
   if (!order || order.secret !== secret) return null;
   const [{ data: table }, { data: restaurant }, { data: lines }] = await Promise.all([
     admin.from("tables").select("label, token").eq("id", order.table_id).maybeSingle(),
-    admin.from("restaurants").select("slug, pay_first, google_review_url").eq("id", order.restaurant_id).maybeSingle(),
+    admin.from("restaurants").select("name, slug, pay_first, google_review_url, brand_color, logo_url").eq("id", order.restaurant_id).maybeSingle(),
     admin.from("order_items").select("item_name, quantity, selected_options, note").eq("order_id", id),
   ]);
   return {
@@ -46,6 +48,8 @@ export async function getOrderStatus(id: string, secret: string): Promise<OrderS
     })),
     orderMoreUrl: restaurant && table ? `/r/${restaurant.slug}/${table.token}` : "/",
     reviewUrl: restaurant?.google_review_url ?? null,
-    theme: makeTheme(),
+    restaurantName: restaurant?.name ?? "",
+    logoUrl: restaurant?.logo_url ?? null,
+    theme: makeTheme(brandOf(restaurant?.brand_color)),
   };
 }

@@ -50,9 +50,31 @@ export function enforceContrast(hex: string): { color: string; adjusted: boolean
   return { color: "#111827", adjusted: true };
 }
 
-/** One look for every restaurant: a deep forest green with an elegant serif. */
+/** Platform default: a deep forest green with an elegant serif. */
 export const SITE_BRAND = "#1f3d2f";
 export const SITE_FONT: FontKey = "playfair";
+
+/**
+ * Curated colours a restaurant can pick for its customer menu. All are dark enough
+ * for white text and look good on the oat page and in dark mode. A fixed list keeps
+ * every menu looking premium: no neon, no clashes.
+ */
+export const BRAND_PALETTE = [
+  { hex: "#1f3d2f", name: "Forest" },
+  { hex: "#5a1f2b", name: "Bordeaux" },
+  { hex: "#3b2a20", name: "Espresso" },
+  { hex: "#1c2a3a", name: "Midnight" },
+  { hex: "#24474a", name: "Teal" },
+  { hex: "#4a4f2a", name: "Olive" },
+  { hex: "#8a3f24", name: "Terracotta" },
+  { hex: "#1d1d1b", name: "Black" },
+] as const;
+
+export const isPaletteColor = (v: string | null | undefined): v is string =>
+  !!v && BRAND_PALETTE.some((c) => c.hex === v.toLowerCase());
+
+/** The restaurant's chosen colour, or the platform default when unset or not in the palette. */
+export const brandOf = (v: string | null | undefined) => (isPaletteColor(v) ? v.toLowerCase() : SITE_BRAND);
 
 export type Theme = { brand: string; onBrand: string; fontKey: FontKey };
 
@@ -86,6 +108,5 @@ export function themeStyle(theme: Theme, fixedLight = false): React.CSSPropertie
     ["--brand-l" as string]: theme.brand,
     ["--on-brand-l" as string]: theme.onBrand,
     ...(fixedLight ? { ["--brand" as string]: theme.brand, ["--on-brand" as string]: theme.onBrand } : {}),
-    fontFamily: FONTS[theme.fontKey].family,
   };
 }

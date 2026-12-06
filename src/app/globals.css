@@ -96,3 +96,6 @@ body {
 @media (prefers-color-scheme: dark) {
   .adapt { --brand: var(--brand-d); --on-brand: var(--on-brand-d); }
 }
+
+/* Display serif for names and headings; everything else stays in the sans for legibility. */
+.font-display { font-family: "Playfair Display Variable", Georgia, serif; font-variant-numeric: lining-nums; letter-spacing: -0.01em; }

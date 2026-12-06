@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { getOpenRequests, requestService } from "./request-actions";
 import { strings } from "@/lib/strings";
+import { Bell, Check, Receipt } from "@/components/icons";
 
 const t = strings.customer;
 
@@ -43,23 +44,27 @@ export function ServiceButtons({ slug, token }: { slug: string; token: string })
 
   const button = (type: "waiter" | "bill", label: string, done: string) => {
     const on = open.includes(type);
+    const Icon = on ? Check : type === "waiter" ? Bell : Receipt;
     return (
       <button
         type="button"
         disabled={busy || on}
         onClick={() => void press(type)}
-        className={`h-11 flex-1 rounded-full border px-4 text-sm font-medium ${
-          on ? "border-emerald-600 bg-emerald-50 text-emerald-900 dark:border-emerald-500 dark:bg-emerald-950 dark:text-emerald-100" : "border-zinc-300 text-zinc-800 dark:border-zinc-700 dark:text-zinc-200"
+        className={`flex h-12 flex-1 items-center justify-center gap-2 rounded-full px-3 text-sm font-medium transition-colors ${
+          on
+            ? "bg-emerald-50 text-emerald-900 ring-1 ring-emerald-300 dark:bg-emerald-950 dark:text-emerald-100 dark:ring-emerald-800"
+            : "bg-white text-zinc-800 shadow-sm ring-1 ring-zinc-200 active:bg-zinc-50 dark:bg-zinc-900 dark:text-zinc-100 dark:ring-zinc-800"
         }`}
       >
-        {on ? done : label}
+        <Icon className="h-4 w-4 shrink-0" />
+        <span className="truncate">{on ? done : label}</span>
       </button>
     );
   };
 
   return (
-    <div className="flex flex-col gap-2 px-5">
-      <div className="flex gap-2">
+    <div className="flex flex-col gap-2">
+      <div className="flex gap-2.5">
         {button("waiter", t.callWaiter, t.waiterComing)}
         {button("bill", t.requestBill, t.billComing)}
       </div>

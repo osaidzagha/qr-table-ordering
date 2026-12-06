@@ -1,4 +1,4 @@
-import { SITE_BRAND } from "@/lib/branding";
+import { brandOf } from "@/lib/branding";
 import { Suspense } from "react";
 import { requireSession } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
@@ -34,7 +34,7 @@ async function Tables() {
       .select("id, label, token, is_active")
       .eq("restaurant_id", restaurantId)
       .is("deleted_at", null),
-    supabase.from("restaurants").select("name, slug, logo_url").eq("id", restaurantId).single(),
+    supabase.from("restaurants").select("name, slug, logo_url, brand_color").eq("id", restaurantId).single(),
   ]);
   const sorted = (tables ?? []).sort((a, b) =>
     a.label.localeCompare(b.label, undefined, { numeric: true, sensitivity: "base" }),
@@ -46,7 +46,7 @@ async function Tables() {
         slug: restaurant!.slug,
         name: restaurant!.name,
         logoUrl: restaurant!.logo_url,
-        brandColor: SITE_BRAND,
+        brandColor: brandOf(restaurant!.brand_color),
       }}
     />
   );

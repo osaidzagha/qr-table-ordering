@@ -7,6 +7,7 @@ import { formatAmount, tableName } from "@/lib/customer/format";
 import { markOrderDone } from "@/lib/customer/cart-store";
 import { strings } from "@/lib/strings";
 import { themeStyle } from "@/lib/branding";
+import { Check } from "@/components/icons";
 
 const t = strings.customer.status;
 const STEPS = ["new", "preparing", "ready", "served"] as const;
@@ -58,104 +59,125 @@ export function StatusView({
   const steps = data.status === "awaiting_payment" || data.payFirst ? PAY_FIRST_STEPS : STEPS;
   const index = (steps as readonly string[]).indexOf(data.status);
 
+  const card = "w-full rounded-3xl bg-white p-5 text-left shadow-sm ring-1 ring-zinc-200 dark:bg-zinc-900 dark:ring-zinc-800";
+  const headline =
+    data.status === "cancelled" ? t.cancelledTitle : data.status === "awaiting_payment" ? t.payTitle : data.status === "served" ? t.thanksServed : data.status === "ready" ? t.readyTitle : t.thanks;
+
   return (
-    <main style={themeStyle(data.theme)} className="adapt mx-auto flex min-h-dvh w-full max-w-md flex-col items-center gap-6 p-6 text-center">
-      <div className="mt-6 flex flex-col items-center gap-2">
-        {data.status !== "cancelled" && data.status !== "awaiting_payment" && (
-          <p className="text-lg text-zinc-600 dark:text-zinc-400">{data.status === "served" ? t.thanksServed : t.thanks}</p>
+    <main style={themeStyle(data.theme)} className="adapt mx-auto flex min-h-dvh w-full max-w-md flex-col pb-10">
+      <header className="relative overflow-hidden bg-[var(--brand)] px-6 pt-6 pb-16 text-center text-[var(--on-brand)] sm:mt-4 sm:rounded-3xl">
+        <div aria-hidden className="absolute -top-24 -right-16 h-64 w-64 rounded-full border border-white/10" />
+        <div className="relative flex items-center justify-center gap-2 text-sm opacity-90">
+          {data.logoUrl && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={data.logoUrl} alt="" className="h-7 w-7 rounded-full bg-white object-cover" />
+          )}
+          <span className="font-display font-semibold">{data.restaurantName}</span>
+          <span aria-hidden>·</span>
+          <span>{tableName(data.table)}</span>
+        </div>
+        <p className="font-display relative mt-6 text-[28px] leading-tight font-semibold text-balance">{headline}</p>
+      </header>
+
+      <div className="-mt-10 flex flex-col items-center gap-4 px-5">
+        <div className={`${card} flex items-center justify-between`}>
+          <div>
+            <div className="text-xs font-medium text-zinc-500">{t.orderNumber}</div>
+            <div className="tnum text-5xl leading-none font-semibold tracking-tight">#{data.number}</div>
+          </div>
+          <div className="text-right">
+            <div className="text-xs font-medium text-zinc-500">{t.total}</div>
+            <div className="tnum text-xl font-semibold">{formatAmount(Number(data.total))}</div>
+          </div>
+        </div>
+
+        {offline && !finished && (
+          <p role="status" className="w-full rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-900 ring-1 ring-amber-200 dark:bg-amber-950/40 dark:text-amber-100 dark:ring-amber-900">
+            {t.offline}
+          </p>
         )}
-        <span className="text-xs tracking-wide text-zinc-500">{t.orderNumber}</span>
-        <h1 className="text-6xl leading-none font-semibold tracking-tight">#{data.number}</h1>
-        <p className="text-zinc-600 dark:text-zinc-400">{tableName(data.table)}</p>
-        <span aria-hidden className="mt-2 h-px w-12 bg-[var(--gold)]" />
-      </div>
 
-      {offline && !finished && (
-        <p role="status" className="rounded-lg bg-amber-100 p-3 text-sm text-amber-900">
-          {t.offline}
-        </p>
-      )}
+        {data.status === "awaiting_payment" && (
+          <p role="status" className="w-full rounded-3xl bg-[var(--brand)]/5 p-5 text-left text-[15px] font-medium ring-2 ring-[var(--brand)]">
+            {t.payAtCounter}
+          </p>
+        )}
 
-      {data.status === "awaiting_payment" && (
-        <p role="status" className="w-full rounded-2xl border-2 border-[var(--brand)] p-4 text-lg font-medium">
-          {t.payAtCounter}
-        </p>
-      )}
+        {data.status === "cancelled" ? (
+          <p role="status" className="w-full rounded-3xl bg-red-50 p-5 text-red-900 ring-1 ring-red-200 dark:bg-red-950/40 dark:text-red-100 dark:ring-red-900">
+            {t.cancelled}
+          </p>
+        ) : (
+          <ol className={card} aria-live="polite">
+            {steps.map((step, i) => {
+              const done = i < index;
+              const now = i === index;
+              return (
+                <li key={step} aria-current={now ? "step" : undefined} className="flex gap-4">
+                  <div className="flex flex-col items-center">
+                    <span
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors ${
+                        done
+                          ? "bg-[var(--brand)] text-[var(--on-brand)]"
+                          : now
+                            ? "bg-[var(--brand)]/10 ring-2 ring-[var(--brand)]"
+                            : "ring-2 ring-zinc-200 dark:ring-zinc-700"
+                      }`}
+                    >
+                      {done ? <Check className="h-4 w-4" /> : now ? <span className="pulse-dot h-2.5 w-2.5 rounded-full bg-[var(--brand)]" /> : null}
+                    </span>
+                    {i < steps.length - 1 && <span className={`my-1 w-0.5 flex-1 rounded-full ${done ? "bg-[var(--brand)]" : "bg-zinc-200 dark:bg-zinc-800"}`} />}
+                  </div>
+                  <div className={`pt-1 ${i < steps.length - 1 ? "pb-6" : ""}`}>
+                    <div className={`text-[17px] ${now ? "font-semibold" : done ? "" : "text-zinc-400"}`}>
+                      {step === "new" && data.payFirst ? t.paidReceived : t.steps[step]}
+                    </div>
+                    {now && t.stepHints[step] && <div className="mt-0.5 text-sm text-zinc-500">{t.stepHints[step]}</div>}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        )}
 
-      {data.status === "cancelled" ? (
-        <p role="status" className="rounded-lg bg-red-100 p-4 text-red-900">
-          {t.cancelled}
-        </p>
-      ) : (
-        <ol className="flex w-full flex-col text-left" aria-live="polite">
-          {steps.map((step, i) => {
-            const done = i < index;
-            const now = i === index;
-            return (
-              <li key={step} aria-current={now ? "step" : undefined} className="flex gap-4">
-                <div className="flex flex-col items-center">
-                  <span
-                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 text-xs ${
-                      done
-                        ? "border-[var(--brand)] bg-[var(--brand)] text-[var(--on-brand)]"
-                        : now
-                          ? "border-[var(--gold)] text-[var(--gold)]"
-                          : "border-zinc-300 text-transparent dark:border-zinc-700"
-                    }`}
-                  >
-                    {done ? "✓" : <span className={now ? "pulse-dot h-2.5 w-2.5 rounded-full bg-[var(--gold)]" : ""} />}
+        {data.lines.length > 0 && (
+          <div className={card}>
+            <h2 className="mb-2 text-sm font-semibold text-zinc-500">{t.yourItems}</h2>
+            <ul className="divide-y divide-zinc-100 dark:divide-zinc-800">
+              {data.lines.map((l, i) => (
+                <li key={i} className="flex gap-3 py-3">
+                  <span className="tnum w-7 shrink-0 font-semibold text-zinc-500">{l.qty}×</span>
+                  <span className="min-w-0">
+                    <span className="font-medium">{l.name}</span>
+                    {l.options && <span className="block text-sm text-zinc-600 dark:text-zinc-400">{l.options}</span>}
+                    {l.note && <span className="block text-sm text-zinc-600 italic dark:text-zinc-400">“{l.note}”</span>}
                   </span>
-                  {i < steps.length - 1 && (
-                    <span className={`w-0.5 flex-1 ${done ? "bg-[var(--brand)]" : "bg-zinc-200 dark:bg-zinc-800"}`} />
-                  )}
-                </div>
-                <span
-                  className={`pb-8 text-lg ${
-                    now ? "font-semibold" : done ? "text-zinc-600 dark:text-zinc-400" : "text-zinc-500"
-                  }`}
-                >
-                  {step === "new" && data.payFirst ? t.paidReceived : t.steps[step]}
-                </span>
-              </li>
-            );
-          })}
-        </ol>
-      )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
-      {data.lines.length > 0 && (
-        <ul className="w-full divide-y divide-zinc-200 rounded-2xl border border-zinc-200 text-left dark:divide-zinc-800 dark:border-zinc-800">
-          {data.lines.map((l, i) => (
-            <li key={i} className="flex gap-3 p-4">
-              <span className="tnum w-6 shrink-0 font-semibold">{l.qty}×</span>
-              <span className="min-w-0">
-                <span className="font-medium">{l.name}</span>
-                {l.options && <span className="block text-sm text-zinc-600 dark:text-zinc-400">{l.options}</span>}
-                {l.note && <span className="block text-sm text-zinc-600 dark:text-zinc-400">“{l.note}”</span>}
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      <p className="text-sm text-zinc-600 dark:text-zinc-400">
-        {t.total}: {formatAmount(Number(data.total))}
-      </p>
-      {data.status === "served" && data.reviewUrl && (
-        <a
-          href={data.reviewUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="w-full rounded-2xl border-2 border-[var(--gold)] px-8 py-4 font-medium"
+        {data.status === "served" && data.reviewUrl && (
+          <a
+            href={data.reviewUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex h-14 w-full items-center justify-center gap-2 rounded-full bg-[var(--brand)] font-semibold text-[var(--on-brand)] shadow-md"
+          >
+            <span aria-hidden className="text-[var(--gold-on-brand)]">★★★★★</span> {t.leaveReview}
+          </a>
+        )}
+        <Link
+          href={data.orderMoreUrl}
+          className={`flex h-14 w-full items-center justify-center rounded-full font-semibold ${
+            data.status === "served" && data.reviewUrl ? "ring-1 ring-zinc-300 dark:ring-zinc-700" : "bg-[var(--brand)] text-[var(--on-brand)] shadow-md"
+          }`}
         >
-          {t.leaveReview}
-        </a>
-      )}
-      <Link
-        href={data.orderMoreUrl}
-        className="rounded-2xl bg-[var(--brand)] px-8 py-4 font-medium text-[var(--on-brand)]"
-      >
-        {t.orderMore}
-      </Link>
+          {t.orderMore}
+        </Link>
+        <p className="text-center text-xs text-zinc-500">{t.keepOpen}</p>
+      </div>
     </main>
   );
 }
