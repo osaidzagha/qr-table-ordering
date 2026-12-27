@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# QR Table Ordering
 
-## Getting Started
+A multi-tenant ordering platform for dine-in restaurants. Guests scan the QR code on their table, order from their phone, and the order appears on the staff board right away.
 
-First, run the development server:
+**Try it as a guest:** https://menu-app-osaidzaghas-projects.vercel.app/r/demo/demodemodemodemodemo07
+
+That is table 7 at Maison Olive, a demo restaurant. No sign-in needed.
+
+## What it does
+
+**Guests**
+- Browse the menu, choose options and extras, and order without an account
+- Follow the order live, call a waiter or ask for the bill
+
+**Restaurants**
+- Live orders board with sound alerts, and a pause switch for busy times
+- Menu, options, tables and printable QR cards
+- AI menu import: upload a photo or PDF of a menu and review the proposed items before they are saved
+- Optional pay-first mode, where an order waits until staff mark it paid
+
+**Platform admin**
+- Create, suspend and reactivate restaurants
+
+## Stack
+
+Next.js (App Router), React, TypeScript, Tailwind CSS, Supabase (Postgres, Auth, Realtime, Storage), Claude API, Vercel
+
+## Design decisions
+
+- **Tenant isolation in the database.** Every tenant table has a `restaurant_id` and Postgres row-level security, so one restaurant cannot read another's data even if app code has a bug.
+- **The server owns the price.** Totals are recalculated from the database when an order is placed. Prices sent by the browser are never trusted.
+- **No duplicate orders.** Each order carries an idempotency key, so a retry on bad Wi-Fi returns the first order instead of creating a second one.
+- **Spam limits.** Orders and waiter calls are rate limited.
+- **AI proposes, people approve.** The model must answer through a fixed schema, and nothing reaches the menu until the owner confirms it. Imports are capped per restaurant per day.
+
+The full product spec is in [SPEC.md](SPEC.md). Database migrations are in [`supabase/migrations`](supabase/migrations).
+
+## Run it locally
 
 ```bash
+npm install
+cp .env.example .env.local   # add your Supabase keys
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Apply the SQL files in `supabase/migrations` to your Supabase project first. Menu import also needs `ANTHROPIC_API_KEY`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## How it was built
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+I wrote the product spec and made the design decisions, and built it with Claude Code.
