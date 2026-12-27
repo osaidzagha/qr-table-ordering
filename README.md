@@ -44,7 +44,3 @@ npm run dev
 ```
 
 Apply the SQL files in `supabase/migrations` to your Supabase project first. Menu import also needs `ANTHROPIC_API_KEY`.
-
-## How it was built
-
-I wrote the product spec and made the design decisions, and built it with Claude Code.
